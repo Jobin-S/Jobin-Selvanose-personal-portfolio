@@ -45,7 +45,13 @@ const Navbar = () => {
                         <a href="#services" className="nav-links" onClick={handleClick}>Services</a>
                     </li>
                     <li className="nav-item">
+                        <a href="#events" className="nav-links" onClick={handleClick}>Events</a>
+                    </li>
+                    <li className="nav-item">
                         <a href="#projects" className="nav-links" onClick={handleClick}>Projects</a>
+                    </li>
+                    <li className="nav-item">
+                        <a href="#blogs" className="nav-links" onClick={handleClick}>Blogs</a>
                     </li>
                     <li className="nav-item">
                         <a href="#contact" className="nav-links" onClick={handleClick}>Contact</a>

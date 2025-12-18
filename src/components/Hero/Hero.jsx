@@ -34,7 +34,8 @@ const Hero = () => {
                     </div>
 
                     <div className="hero-btns">
-                        <a href="#projects" className="btn btn-primary">View My Work</a>
+                        <a href="https://drive.google.com/file/d/1R4AqiKsefKGEXqV5hkBDFaN3XrB3e5Sw/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="btn btn-primary">Resume</a>
+                        <a href="#projects" className="btn btn-outline">View My Work</a>
                         <a href="#contact" className="btn btn-outline">Contact Me</a>
                     </div>
                 </div>

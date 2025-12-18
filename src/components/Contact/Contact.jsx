@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FaEnvelope, FaMapMarkerAlt, FaPhone } from 'react-icons/fa';
 import './Contact.css';
 
 const Contact = () => {
+    const [showPopup, setShowPopup] = useState(false);
+
     return (
         <section id="contact" className="section contact">
             <div className="container">
@@ -32,18 +34,61 @@ const Contact = () => {
                         </div>
                     </div>
 
-                    <form className="contact-form">
+                    <iframe
+                        name="hidden_iframe"
+                        id="hidden_iframe"
+                        style={{ display: 'none' }}
+                        onLoad={() => {
+                            if (window.submitted) {
+                                setShowPopup(true);
+                                window.submitted = false;
+                            }
+                        }}
+                    ></iframe>
+
+                    <form
+                        className="contact-form"
+                        action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSfP8WCPSxI2ncu5vQf8P311sjjfQ0ktf170yJ8IGn3L7fcNYw/formResponse"
+                        method="POST"
+                        target="hidden_iframe"
+                        onSubmit={() => { window.submitted = true; }}
+                    >
                         <div className="form-group">
-                            <input type="text" placeholder="Your Name" required />
+                            <input
+                                type="text"
+                                name="entry.354820270"
+                                placeholder="Your Name"
+                                required
+                            />
                         </div>
                         <div className="form-group">
-                            <input type="email" placeholder="Your Email" required />
+                            <input
+                                type="email"
+                                name="entry.664634989"
+                                placeholder="Your Email"
+                                required
+                            />
                         </div>
                         <div className="form-group">
-                            <textarea placeholder="Your Message" rows="5" required></textarea>
+                            <textarea
+                                name="entry.255787882"
+                                placeholder="Your Message"
+                                rows="5"
+                                required
+                            ></textarea>
                         </div>
                         <button type="submit" className="btn btn-primary">Send Message</button>
                     </form>
+
+                    {showPopup && (
+                        <div className="popup-overlay">
+                            <div className="popup-content">
+                                <h3>Thank you!</h3>
+                                <p>Your message has been sent successfully. I'll get back to you soon.</p>
+                                <button className="btn btn-primary" onClick={() => setShowPopup(false)}>Close</button>
+                            </div>
+                        </div>
+                    )}
                 </div>
             </div>
         </section>
