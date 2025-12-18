@@ -1,0 +1,53 @@
+import React from 'react';
+import { FaEnvelope, FaMapMarkerAlt, FaPhone } from 'react-icons/fa';
+import './Contact.css';
+
+const Contact = () => {
+    return (
+        <section id="contact" className="section contact">
+            <div className="container">
+                <h2 className="section-title">Get In Touch</h2>
+
+                <div className="contact-wrapper">
+                    <div className="contact-info">
+                        <h3>Let's Talk</h3>
+                        <p>
+                            Have a project in mind or want to collaborate? I'm always open to discussing new projects,
+                            creative ideas or opportunities to be part of your visions.
+                        </p>
+
+                        <div className="contact-details">
+                            <div className="contact-item">
+                                <FaEnvelope className="contact-icon" />
+                                <span>jobin.selvanose@example.com</span>
+                            </div>
+                            <div className="contact-item">
+                                <FaMapMarkerAlt className="contact-icon" />
+                                <span>Kerala, India</span>
+                            </div>
+                            {/* <div className="contact-item">
+                <FaPhone className="contact-icon" />
+                <span>+91 12345 67890</span>
+              </div> */}
+                        </div>
+                    </div>
+
+                    <form className="contact-form">
+                        <div className="form-group">
+                            <input type="text" placeholder="Your Name" required />
+                        </div>
+                        <div className="form-group">
+                            <input type="email" placeholder="Your Email" required />
+                        </div>
+                        <div className="form-group">
+                            <textarea placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" className="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    );
+};
+
+export default Contact;
